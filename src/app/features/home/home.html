@@ -1,0 +1,143 @@
+<main class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          Bienvenido a mi
+          <span class="highlight">Blog de Desarrollo</span>
+        </h1>
+        <p class="hero-subtitle">
+          Explora artículos sobre Angular, TypeScript, desarrollo web y las últimas tendencias en tecnología.
+        </p>
+        <div class="hero-actions">
+          <button mat-raised-button color="primary" class="cta-button">
+            <mat-icon>article</mat-icon>
+            Ver Artículos
+          </button>
+          <button mat-stroked-button>
+            <mat-icon>person</mat-icon>
+            Sobre mí
+          </button>
+
+
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="image-placeholder">
+          <mat-icon>code</mat-icon>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-card">
+        <mat-icon>article</mat-icon>
+        <h3>{{ totalPosts() }}</h3>
+        <p>Artículos Publicados</p>
+      </div>
+      <div class="stat-card">
+        <mat-icon>visibility</mat-icon>
+        <h3>15.2K</h3>
+        <p>Lecturas Totales</p>
+      </div>
+      <div class="stat-card">
+        <mat-icon>category</mat-icon>
+        <h3>{{ categories().length }}</h3>
+        <p>Categorías</p>
+      </div>
+      <div class="stat-card">
+        <mat-icon>schedule</mat-icon>
+        <h3>5 min</h3>
+        <p>Lectura Promedio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Posts -->
+  <section class="featured-section">
+    <div class="section-header">
+      <h2>Artículos Destacados</h2>
+      <p>Los posts más populares y recientes</p>
+    </div>
+
+    <div class="posts-grid">
+      @for (blog of offServices(); track blog.id) {
+      <!-- <mat-card class="post-card">
+        <div class="post-image">
+          <img [src]="post.image" [alt]="post.title" loading="lazy">
+          <div class="post-category">{{ post.category }}</div>
+        </div>
+
+        <mat-card-content class="post-content">
+          <div class="post-meta">
+            <span class="post-date">
+              <mat-icon>calendar_today</mat-icon>
+              {{ post.date }}
+            </span>
+            <span class="post-read-time">
+              <mat-icon>schedule</mat-icon>
+              {{ post.readTime }} min
+            </span>
+          </div>
+
+          <h3 class="post-title">{{ post.title }}</h3>
+          <p class="post-excerpt">{{ post.excerpt }}</p>
+
+          <div class="post-tags">
+            @for (tag of post.tags; track tag) {
+            <mat-chip-row>{{ tag }}</mat-chip-row>
+            }
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="post-actions">
+          <button mat-button color="primary">
+            <mat-icon>read_more</mat-icon>
+            Leer más
+          </button>
+          <button mat-icon-button>
+            <mat-icon>bookmark_border</mat-icon>
+          </button>
+          <button mat-icon-button>
+            <mat-icon>share</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card> -->
+      <app-card [blog]="blog"></app-card>
+      }
+    </div>
+
+    <div class="load-more">
+      <button mat-stroked-button color="primary">
+        Ver todos los artículos
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter-section">
+    <mat-card class="newsletter-card">
+      <div class="newsletter-content">
+        <div class="newsletter-icon">
+          <mat-icon>email</mat-icon>
+        </div>
+        <div class="newsletter-text">
+          <h3>¡Suscríbete al Newsletter!</h3>
+          <p>Recibe las últimas actualizaciones y artículos directamente en tu correo.</p>
+        </div>
+        <div class="newsletter-action">
+          <button mat-raised-button color="accent">
+            <mat-icon>notifications</mat-icon>
+            Suscribirse
+          </button>
+        </div>
+      </div>
+    </mat-card>
+  </section>
+</main>

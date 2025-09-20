@@ -1,0 +1,159 @@
+<!-- Loading State -->
+@if(loading()) {
+<div class="blog-detail__loading">
+  <mat-card class="loading-card">
+    <mat-card-content>
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando artículo...</p>
+    </mat-card-content>
+  </mat-card>
+</div>
+}
+
+<!-- Error State -->
+@else if(error()) {
+<div class="blog-detail__error">
+  <mat-card class="error-card">
+    <mat-card-content>
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <h2>¡Oops! Algo salió mal</h2>
+      <p>{{ error() }}</p>
+      <button mat-raised-button color="primary" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Volver al blog
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>
+}
+
+<!-- No Blog State -->
+@else if(!blog()) {
+<div class="blog-detail__not-found">
+  <mat-card class="not-found-card">
+    <mat-card-content>
+      <mat-icon class="not-found-icon">article</mat-icon>
+      <h2>No hay blog</h2>
+      <p>El artículo que buscas no existe o ha sido eliminado.</p>
+      <button mat-raised-button color="primary" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Ver todos los artículos
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>
+}
+
+<!-- Blog Detail Content -->
+@else {
+<div class="blog-detail">
+
+  <!-- Navigation Toolbar -->
+  <mat-toolbar class="blog-detail__toolbar">
+    <button mat-icon-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span class="spacer"></span>
+    <button mat-icon-button (click)="savePost()" matTooltip="Guardar artículo">
+      <mat-icon>bookmark_border</mat-icon>
+    </button>
+    <button mat-icon-button matTooltip="Compartir">
+      <mat-icon>share</mat-icon>
+    </button>
+    <button mat-icon-button (click)="printPost()" matTooltip="Imprimir">
+      <mat-icon>print</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <!-- Main Content Card -->
+  <mat-card class="blog-detail__main-card">
+
+    <!-- Header Image -->
+    <div class="blog-detail__header-image">
+      <img [src]="blog()!.image" [alt]="blog()!.title" loading="eager">
+      <div class="blog-detail__category-badge">
+        {{ blog()!.category }}
+      </div>
+    </div>
+
+    <!-- Article Header -->
+    <mat-card-header class="blog-detail__header">
+      <div class="blog-detail__meta">
+        <div class="meta-row">
+          <span class="meta-item">
+            <mat-icon>calendar_today</mat-icon>
+            {{ blog()!.date }}
+          </span>
+          <span class="meta-item">
+            <mat-icon>schedule</mat-icon>
+            {{ blog()!.readTime }} min de lectura
+          </span>
+        </div>
+      </div>
+
+      <mat-card-title class="blog-detail__title">
+        {{ blog()!.title }}
+      </mat-card-title>
+
+      <mat-card-subtitle class="blog-detail__excerpt">
+        {{ blog()!.excerpt }}
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-divider></mat-divider>
+
+    <mat-divider></mat-divider>
+
+    <!-- Tags Section -->
+    <div class="blog-detail__tags-section">
+      <h4>
+        <mat-icon>local_offer</mat-icon>
+        Etiquetas
+      </h4>
+      <div class="blog-detail__tags">
+        @for (tag of blog()!.tags; track tag) {
+        <mat-chip-row class="tag-chip">
+          {{ tag }}
+        </mat-chip-row>
+        }
+      </div>
+    </div>
+
+    <!-- Actions Footer -->
+    <mat-card-actions class="blog-detail__actions">
+      <div class="action-group">
+        <button mat-raised-button color="primary" (click)="goBack()">
+          <mat-icon>arrow_back</mat-icon>
+          Volver al Blog
+        </button>
+      </div>
+
+      <div class="action-group">
+        <button mat-stroked-button (click)="savePost()">
+          <mat-icon>bookmark_border</mat-icon>
+          Guardar
+        </button>
+        <button mat-stroked-button>
+          <mat-icon>share</mat-icon>
+          Compartir
+        </button>
+      </div>
+    </mat-card-actions>
+
+  </mat-card>
+
+  <!-- Related Articles Section (opcional) -->
+  <mat-card class="blog-detail__related">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>article</mat-icon>
+        Artículos relacionados
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Próximamente: artículos relacionados con {{ blog()!.category }}</p>
+    </mat-card-content>
+  </mat-card>
+
+</div>
+}

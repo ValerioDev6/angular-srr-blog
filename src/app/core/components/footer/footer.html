@@ -1,0 +1,59 @@
+<footer class="footer-container">
+  <div class="footer-content">
+    <!-- Sección principal -->
+    <div class="footer-main">
+      <div class="footer-brand">
+        <mat-icon>article</mat-icon>
+        <h3>Mi Blog</h3>
+        <p>Compartiendo conocimiento y experiencias sobre desarrollo web y tecnología.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/about">Sobre mí</a></li>
+            <li><a href="/contact">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="link-group">
+          <h4>Categorías</h4>
+          <ul>
+            <li><a href="/category/angular">Angular</a></li>
+            <li><a href="/category/typescript">TypeScript</a></li>
+            <li><a href="/category/web">Desarrollo Web</a></li>
+          </ul>
+        </div>
+
+        <div class="link-group">
+          <h4>Sígueme</h4>
+          <div class="social-links">
+            <button mat-icon-button>
+              <mat-icon>code</mat-icon>
+            </button>
+            <button mat-icon-button>
+              <mat-icon>alternate_email</mat-icon>
+            </button>
+            <button mat-icon-button>
+              <mat-icon>link</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} Mi Blog. Hecho con ❤️ y Angular {{ angularVersion }}</p>
+      <div class="footer-tech">
+        <span class="tech-badge">Angular</span>
+        <span class="tech-badge">Material Design</span>
+        <span class="tech-badge">SCSS</span>
+      </div>
+    </div>
+  </div>
+</footer>

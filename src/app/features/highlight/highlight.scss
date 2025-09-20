@@ -1,0 +1,310 @@
+// ==========================================
+// VARIABLES SCSS - Buenas prácticas
+// ==========================================
+$primary-color: #1976d2;
+$secondary-color: #424242;
+$accent-color: #ff4081;
+$success-color: #4caf50;
+$warning-color: #ff9800;
+$error-color: #f44336;
+
+$text-primary: #212121;
+$text-secondary: #757575;
+$text-disabled: #bdbdbd;
+
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+$border-radius: 8px;
+$border-radius-lg: 12px;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+$box-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+
+.actualidad-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-lg;
+
+  // ✅ HEADER STYLES
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+    padding: $spacing-lg;
+    background: linear-gradient(135deg, $primary-color, ($primary-color, 10%));
+    border-radius: $border-radius-lg;
+    color: white;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    margin-bottom: $spacing-sm;
+
+    @media (max-width: $breakpoint-tablet) {
+      font-size: 2rem;
+    }
+  }
+
+  &__icon {
+    font-size: 2.5rem !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  &__subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0;
+  }
+
+  // ✅ GRID LAYOUT
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    @media (max-width: $breakpoint-tablet) {
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+    }
+  }
+
+  // ✅ CARD STYLES
+  &__card {
+    border-radius: $border-radius-lg !important;
+    box-shadow: $box-shadow !important;
+    transition: all 0.3s ease;
+    overflow: hidden;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $box-shadow-hover !important;
+    }
+  }
+
+  &__card-image {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+
+    .actualidad-container__card:hover & {
+      transform: scale(1.05);
+    }
+  }
+
+  &__category-badge {
+    position: absolute;
+    top: $spacing-sm;
+    left: $spacing-sm;
+    background: $accent-color;
+    color: white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // ✅ CONTENT STYLES
+  &__content {
+    padding: $spacing-lg !important;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+    font-size: 0.85rem;
+    color: $text-secondary;
+
+    @media (max-width: $breakpoint-tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-xs;
+    }
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+    }
+
+    mat-icon {
+      font-size: 1rem !important;
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+  }
+
+  &__date {
+    color: $primary-color;
+  }
+
+  &__read-time {
+    color: $warning-color;
+  }
+
+  &__author {
+    color: $success-color;
+  }
+
+  &__card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 $spacing-sm 0;
+    line-height: 1.4;
+
+    overflow: hidden;
+  }
+
+  &__excerpt {
+    color: $text-secondary;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 $spacing-md 0;
+
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  // ✅ TAGS STYLES
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+    margin-bottom: $spacing-md;
+  }
+
+  &__tag {
+    font-size: 0.75rem !important;
+    height: auto !important;
+
+    &:nth-child(1) {
+      background-color: ($primary-color, 40%) !important;
+    }
+    &:nth-child(2) {
+      background-color: ($success-color, 40%) !important;
+    }
+    &:nth-child(3) {
+      background-color: ($warning-color, 40%) !important;
+    }
+  }
+
+  // ✅ ACTIONS STYLES
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md $spacing-lg !important;
+    background-color: #fafafa;
+  }
+
+  &__read-btn {
+    border-radius: $border-radius !important;
+    font-weight: 600 !important;
+  }
+
+  &__action-buttons {
+    display: flex;
+    gap: $spacing-xs;
+  }
+
+  &__save-btn {
+    color: $warning-color !important;
+
+    &:hover {
+      background-color: ($warning-color, 45%) !important;
+    }
+  }
+
+  &__share-btn {
+    color: $success-color !important;
+
+    &:hover {
+      background-color: ($success-color, 45%) !important;
+    }
+  }
+
+  // ✅ FOOTER STYLES
+  &__footer {
+    text-align: center;
+    padding-top: $spacing-lg;
+  }
+
+  &__load-more {
+    border-radius: $border-radius-lg !important;
+    padding: $spacing-sm $spacing-xl !important;
+    font-weight: 600 !important;
+    border-color: $primary-color !important;
+    color: $primary-color !important;
+
+    &:hover {
+      background-color: ($primary-color, 45%) !important;
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+@media (max-width: $breakpoint-tablet) {
+  .actualidad-container {
+    padding: $spacing-md;
+
+    &__header {
+      margin-bottom: $spacing-lg;
+      padding: $spacing-md;
+    }
+
+    &__grid {
+      margin-bottom: $spacing-lg;
+    }
+  }
+}
+
+// ==========================================
+// ANIMATIONS & EFFECTS
+// ==========================================
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.actualidad-container__card {
+  animation: fadeInUp 0.6s ease forwards;
+
+  // Stagger animation delay
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.1}s;
+    }
+  }
+}

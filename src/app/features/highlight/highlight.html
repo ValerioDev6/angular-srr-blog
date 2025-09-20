@@ -1,0 +1,103 @@
+<!-- ✅ BEM Methodology: actualidad-container -->
+<div class="actualidad-container">
+
+  <!-- Header Section -->
+  <header class="actualidad-container__header">
+    <h1 class="actualidad-container__title">
+      <mat-icon class="actualidad-container__icon">newspaper</mat-icon>
+      Actualidad & Noticias
+    </h1>
+    <p class="actualidad-container__subtitle">
+      Las últimas noticias del mundo tech
+    </p>
+  </header>
+
+  <!-- News Grid -->
+  <section class="actualidad-container__grid">
+
+    @for (noticia of noticias(); track noticia.id) {
+    <mat-card class="actualidad-container__card">
+
+      <!-- Card Image -->
+      <div class="actualidad-container__card-image">
+        <img [src]="noticia.image" [alt]="noticia.title" class="actualidad-container__image" loading="lazy">
+
+        <div class="actualidad-container__category-badge">
+          {{ noticia.category }}
+        </div>
+      </div>
+
+      <!-- Card Content -->
+      <mat-card-content class="actualidad-container__content">
+
+        <!-- Meta Info -->
+        <div class="actualidad-container__meta">
+          <span class="actualidad-container__date">
+            <mat-icon>calendar_today</mat-icon>
+            {{ noticia.date }}
+          </span>
+          <span class="actualidad-container__read-time">
+            <mat-icon>schedule</mat-icon>
+            {{ noticia.readTime }} min
+          </span>
+          <span class="actualidad-container__author">
+            <mat-icon>person</mat-icon>
+            {{ noticia.author }}
+          </span>
+        </div>
+
+        <!-- Title -->
+        <h3 class="actualidad-container__card-title">
+          {{ noticia.title }}
+        </h3>
+
+        <!-- Excerpt -->
+        <p class="actualidad-container__excerpt">
+          {{ noticia.excerpt }}
+        </p>
+
+        <!-- Tags -->
+        <div class="actualidad-container__tags">
+          @for (tag of noticia.tags; track tag) {
+          <mat-chip-row class="actualidad-container__tag">
+            {{ tag }}
+          </mat-chip-row>
+          }
+        </div>
+
+      </mat-card-content>
+
+      <!-- Card Actions -->
+      <mat-card-actions class="actualidad-container__actions">
+
+        <button mat-raised-button color="primary" class="actualidad-container__read-btn">
+          <mat-icon>read_more</mat-icon>
+          Leer más
+        </button>
+
+        <div class="actualidad-container__action-buttons">
+          <button mat-icon-button class="actualidad-container__save-btn" (click)="saveNoticia(noticia.id)">
+            <mat-icon>bookmark_border</mat-icon>
+          </button>
+
+          <button mat-icon-button class="actualidad-container__share-btn" (click)="shareNoticia(noticia.id)">
+            <mat-icon>share</mat-icon>
+          </button>
+        </div>
+
+      </mat-card-actions>
+
+    </mat-card>
+    }
+
+  </section>
+
+  <!-- Load More Section -->
+  <footer class="actualidad-container__footer">
+    <button mat-stroked-button class="actualidad-container__load-more" (click)="loadMore()">
+      <mat-icon>expand_more</mat-icon>
+      Cargar más noticias
+    </button>
+  </footer>
+
+</div>

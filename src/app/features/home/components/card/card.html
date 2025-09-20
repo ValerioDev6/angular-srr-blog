@@ -1,0 +1,41 @@
+<mat-card class="post-card">
+  <div class="post-image">
+    <img [src]="blog().image" [alt]="blog().title" loading="lazy">
+    <div class="post-category">{{ blog().category }}</div>
+  </div>
+
+  <mat-card-content class="post-content">
+    <div class="post-meta">
+      <span class="post-date">
+        <mat-icon>calendar_today</mat-icon>
+        {{ blog().date }}
+      </span>
+      <span class="post-read-time">
+        <mat-icon>schedule</mat-icon>
+        {{ blog().readTime }} min
+      </span>
+    </div>
+
+    <h3 class="post-title">{{ blog().title }}</h3>
+    <p class="post-excerpt">{{ blog().excerpt }}</p>
+
+    <div class="post-tags">
+      @for (tag of blog().tags; track tag) {
+      <mat-chip-row>{{ tag }}</mat-chip-row>
+      }
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions class="post-actions">
+    <button [routerLink]="['/blog', blog().id]" mat-button color="primary">
+      <mat-icon>read_more</mat-icon>
+      Leer más
+    </button>
+    <button mat-icon-button>
+      <mat-icon>bookmark_border</mat-icon>
+    </button>
+    <button mat-icon-button>
+      <mat-icon>share</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>
